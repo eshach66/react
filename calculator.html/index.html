@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #calculator {
+      display: inline-block;
+      border: 1px solid #cf3434;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: rgb(15, 15, 15);
+    }
+    #result {
+      width: 160px;
+      height: 30px;
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-align:right;
+      background-color: rgb(102, 77, 126);
+      
+}
+    .button{
+     width: 160px;
+      height: 30px;
+      font-size: 20px;
+      margin-bottom: 10px;
+      text-align:center;
+      background-color: rgb(102, 77, 126); }
+    .btn {
+      width: 35px;
+      height: 35px;
+      margin: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 10px;
+      background-color: rgb(102, 77, 126);}
+  </style>
+</head>
+<body> 
+
+  <div id="calculator">
+    <input type="text" id="result" readonly>
+    <br>
+    <button class="btn" onclick="appendNumber('1')">1</button>
+    <button class="btn" onclick="appendNumber('2')">2</button>
+    <button class="btn" onclick="appendNumber('3')">3</button>
+    <button class="btn" onclick="appendNumber('4')">4</button>
+    <button class="btn" onclick="appendOperator('+')">+</button><br>
+
+    <button class="btn" onclick="appendNumber('5')">5</button>
+    <button class="btn" onclick="appendNumber('6')">6</button>
+    <button class="btn" onclick="appendNumber('7')">7</button>
+    <button class="btn" onclick="appendNumber('8')">8</button>  
+    <button class="btn" onclick="appendOperator('-')">-</button><br>
+
+    <button class="btn" onclick="appendNumber('9')">9</button>
+    <button class="btn" onclick="appendNumber('0')">0</button>
+    <button class="btn" onclick="appendNumber('%')">%</button>
+    <button class="btn" onclick="appendNumber('/')">/</button>
+    <button class="btn" onclick="appendOperator('*')">*</button><br>
+
+    
+    
+    <button class="button" onclick="calculate()">=</button><br>
+    <button class="btn" onclick="clearResult()">C</button>
+  </div>
+
+  <script>
+    let display = document.getElementById('result');
+
+    function appendNumber(num) {
+      display.value += num;
+    }
+
+    function appendOperator(op) {
+      display.value += op;
+    }
+
+
+    function clearResult() {
+      display.value = '';
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value);
+      } catch (e) {
+        display.value = 'Error';
+      }
+    }
+  </script>
+
+</body>
+</html>
+
